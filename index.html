@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e19">
+  <title>Orbital Station — Space Station FPS</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game" aria-label="Космическая арена">
+    <div id="viewport"></div>
+    <div id="hud" hidden aria-hidden="true">
+      <div class="hud-label"><span class="signal"></span> ORBITAL / DECK 07</div>
+      <div class="crosshair"></div>
+      <div id="damage" class="damage-vignette"></div>
+      <div class="combat-stats"><span id="health">Здоровье 100</span><span id="wave">Волна 1</span><span id="score">Счёт 0</span></div>
+      <div id="wave-message" class="wave-message"></div>
+      <div id="boss-meter" class="boss-meter" hidden>Босс <progress id="boss-health" max="50" value="50"></progress> <span id="boss-count">50 / 50</span></div>
+      <div id="performance" class="performance" hidden></div>
+      <div class="hud-hint"><span id="charge">Патроны 30 / 30</span> · Esc — пауза</div>
+    </div>
+    <section id="overlay" class="overlay" aria-labelledby="screen-title">
+      <div class="screen-card">
+        <div class="eyebrow"><span class="signal"></span> ORBITAL STATION <span class="divider"></span> 07</div>
+        <h1 id="screen-title">Космическая<br><span>станция</span></h1>
+        <p class="intro" id="screen-intro">Выживи на станции в пяти волнах. На последней тебя ждёт большой робот.</p>
+        <div class="controls" aria-label="Управление">
+          <div><span class="keys">W A S D</span><span>Движение</span></div>
+          <div><span class="keys">SHIFT</span><span>Бег</span></div>
+          <div><span class="keys">ПРОБЕЛ</span><span>Прыжок</span></div>
+          <div><span class="keys">← ↑ ↓ →</span><span>Обзор с клавиатуры</span></div>
+          <div><span class="keys">МЫШЬ</span><span>Обзор с мышью или трекпадом</span></div>
+          <div><span class="keys">F / КЛИК</span><span>Игровой выстрел</span></div>
+          <div><span class="keys">R</span><span>Ручная перезарядка</span></div>
+          <div><span class="keys">ESC</span><span>Пауза</span></div>
+        </div>
+        <button id="start" type="button">Играть с клавиатуры <span aria-hidden="true">→</span></button>
+        <button id="pointer-start" class="secondary-start" type="button">Играть с мышью или трекпадом</button>
+        <p id="status" class="status" role="status">Стрелки работают в обоих режимах.</p>
+      </div>
+      <div class="screen-foot">SPACE STATION FPS <span> / </span> ПРЕВЬЮ АРЕНЫ</div>
+    </section>
+  </main>
+  <aside id="qa-panel" class="qa-panel" hidden aria-label="Проверка игры">
+    <button id="qa-boss" type="button">Проверить волну 5</button>
+    <button id="qa-end" type="button">Завершить тестовую игру</button>
+    <span id="qa-events"></span>
+  </aside>
+  <script type="module" src="./main.js" onerror="document.getElementById('status').textContent='Не удалось загрузить Three.js. Проверь интернет и открой страницу через локальный сервер.'; document.getElementById('start').disabled=true"></script>
+</body>
+</html>
